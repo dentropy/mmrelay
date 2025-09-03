@@ -140,10 +140,10 @@ INSERT INTO scraping_nostr_filters_t (
     until
 ) VALUES (
     'TODO',                       -- scraping_status
-    '{"kinds":[30166]}',                         -- filter_json
+    '{"kinds":[30166]}',          -- filter_json
     '{}',                         -- metadata
     0,                            -- num_results
-    'wss://relay.nostr.watch',   -- relay_url
+    'wss://relay.damus.io/',      -- relay_url
     1745107200,                   -- since (Jan 1st 2020)
     3600,                         -- incrementer of an hour
     1749528555                    -- until (April 20th 2025)

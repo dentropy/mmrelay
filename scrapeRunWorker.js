@@ -2,9 +2,8 @@ import { NostrFetcher } from "nostr-fetch";
 import postgres from 'postgres'
 
 const sql = await postgres(
-  process.env.PG_CONN_STRING, {
-  ssl: { rejectUnauthorized: false }
-})
+  process.env.PG_CONN_STRING, {}
+)
 
 
 while (true){
@@ -100,6 +99,10 @@ async function loopFetch(input_params, save_to_db_amount) {
         }
         console.log("events_to_save.length")
         console.log(events_to_save.length)
+        if(events_to_save.length == 0) {
+            console.log("Found 0 Events")
+            return
+        }
         const highest_created_at = Math.max(...events_to_save.map(obj => obj.created_at));
         const lowest_created_at = Math.max(...events_to_save.map(obj => obj.created_at));
         // TODO: We can return the incrementer here so it can be updated in the middle of a job
